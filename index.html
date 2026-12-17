@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7d993">
+  <meta name="description" content="Una experiencia visual interactiva inspirada en Nasa Histoires, creada con Phaser.">
+  <title>Nasa Histoires — Jardín sonoro</title>
+  <link rel="preload" as="image" href="personajes.png"><link rel="icon" href="logo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-active">
+  <!-- Portada inicial: se descubre antes de mostrar el sitio. -->
+  <section id="intro-screen" class="intro-screen" role="dialog" aria-modal="true" aria-label="Introducción de Nasa Histoires">
+    <div class="intro-paper" aria-hidden="true"></div>
+    
+    <div class="intro-border" aria-hidden="true"></div>
+    <div class="intro-top">
+      <span class="intro-series">jardín sonoro <span>✳</span></span>
+      <button id="intro-sound" class="intro-sound" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span id="intro-sound-label">Activar sonido</span></button>
+    </div>
+    <div id="intro-ink" aria-hidden="true"></div><div class="intro-stage">
+      <button id="intro-start" class="intro-cover sketch-cover" type="button" aria-label="Animar el jardín y escuchar la música">
+        <span class="bouquet" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="intro-bottom">
+      <div id="intro-invite" class="intro-invite">
+        <button id="intro-start-text" type="button">Animar el jardín <span aria-hidden="true">↗</span></button>
+        <p>La experiencia incluye sonido.</p>
+      </div>
+      <div id="intro-entry" class="intro-entry" hidden>
+        <p class="intro-tagline">Hay canciones que florecen.</p>
+        <button id="intro-enter" class="intro-enter" type="button">INGRESAR <span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="intro-audio-status" class="intro-audio-status" aria-live="polite"></p>
+    </div>
+    <div id="intro-progress" class="intro-progress" aria-hidden="true"><span></span></div>
+  </section>
+  <div id="site-content" inert>
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="Nasa Histoires, inicio">NASA<span>HISTOIRES</span><span class="wordmark-flower" aria-hidden="true">✿</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link active">Inicio</a>
+      <a href="#banda" class="nav-link">La banda</a>
+      <a href="#universo" class="nav-link">Universo visual</a>
+    </nav>
+    <button id="audio-toggle" class="audio-button" type="button" aria-label="Reproducir música de introducción" aria-pressed="false">
+      <span class="sound-symbol" aria-hidden="true">♪</span><span id="audio-label">Escuchar intro</span>
+    </button>
+  </header>
+  <main>
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="flower-mark" aria-hidden="true">✿</span> MÚSICA PARA SENTIR</p>
+        <h1 id="hero-title">Hay canciones<br>que <em>florecen.</em></h1>
+        <p class="hero-description">Un encuentro entre la música, las criaturas y las emociones. Conoce el universo de Nasa Histoires.</p>
+        <button id="enter-button" type="button" class="explore-button">Entrar al jardín <span aria-hidden="true">↗</span></button>
+        <div class="hero-foot"> <span></span> Una experiencia interactiva con Phaser</div>
+      </div>
+      <div class="hero-visual">
+        <div id="game"><canvas id="story-garden" width="1000" height="1000" aria-hidden="true"></canvas><button class="bouquet" aria-label="Descubrir la identidad de Nasa Histoires"></button></div>
+        <p class="art-hint"><span aria-hidden="true">✳</span> Toca el logo para conocer su historia</p>
+      </div>
+      <a class="scroll-link" href="#banda" aria-label="Ir a la sección sobre la banda">↓</a>
+    </section>
+
+    <section id="banda" class="band-section">
+      <div class="band-photo">
+        <img src="banda.webp" alt="Integrantes de Nasa Histoires reunidos con instrumentos">
+        <span class="photo-caption">NASA HISTOIRES · COLOMBIA</span>
+      </div>
+      <div class="band-copy">
+        <p class="eyebrow"><span aria-hidden="true">✿</span> LA BANDA</p>
+        <h2>Más que<br>una <em>melodía.</em></h2>
+        <p>Nasa Histoires es una banda colombiana originaria de Tunja. Su propuesta une la alegría de la música con letras melancólicas, convirtiendo las emociones en historias que se pueden sentir y bailar.</p>
+        <p>En su universo, las plantas, los animales y las personas se encuentran entre colores vibrantes e ilustraciones llenas de imaginación.</p>
+        <a href="https://www.youtube.com/@nasahistoires1" target="_blank" rel="noopener noreferrer" class="text-link">Escuchar a la banda <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="universo" class="universe-section" aria-labelledby="universe-title">
+      <div class="universe-header">
+        <div><p class="eyebrow"><span aria-hidden="true">✿</span> ARTE Y EMOCIONES</p><h2 id="universe-title">Un jardín de historias.</h2></div>
+        <p>Explora los colores y las criaturas que dan vida a este universo visual.</p>
+      </div>
+      <div class="art-grid">
+        <button class="art-card cactus-card" type="button" data-art="cactus">
+          <img src="cactus.webp" alt="Ilustración de una persona entre cactus verdes">
+          <div class="art-card-copy"><div><small>FLORA</small><h3>Cactus</h3></div><span aria-hidden="true">↗</span></div>
+        </button>
+        <button class="art-card whale-card" type="button" data-art="ballenas">
+          <img src="ballenas.webp" alt="Ilustración de dos ballenas rosadas en un paisaje amarillo">
+          <div class="art-card-copy"><div><small>FAUNA</small><h3>Ballenas</h3></div><span aria-hidden="true">↗</span></div>
+        </button>
+        <button class="art-card traveler-card" type="button" data-art="viajero">
+          <img src="viajero.webp" alt="Criatura con alas, bastón y sombrero sobre una embarcación">
+          <div class="art-card-copy"><div><small>ILUSTRACIÓN</small><h3>El viajero</h3></div><span aria-hidden="true">↗</span></div>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="wordmark footer-logo" href="#inicio">NASA<span>HISTOIRES</span><span class="wordmark-flower" aria-hidden="true">✿</span></a>
+    <div class="footer-note">Proyecto académico no oficial.<br>Imágenes aportadas para la actividad.</div>
+    <div class="socials"><button id="replay-intro" class="footer-audio" type="button">Ver intro</button><button id="audio-settings" class="footer-audio" type="button">Cambiar audio</button><a href="https://www.instagram.com/nasahistoires/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@nasahistoires1" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+  </footer>
+  </div>
+
+  <dialog id="art-dialog" class="art-dialog">
+    <button id="close-art" class="close-dialog" type="button" aria-label="Cerrar ilustración">×</button>
+    <img id="art-image" src="logo.webp" alt="">
+    <div class="dialog-art-copy">
+      <p class="eyebrow" id="art-category"></p>
+      <h2 id="art-title"></h2>
+      <p id="art-description"></p>
+      <a class="text-link" id="art-link" href="https://www.youtube.com/@nasahistoires1" target="_blank" rel="noopener noreferrer">Escuchar canción ↗</a>
+    </div>
+  </dialog>
+  <dialog id="audio-dialog" class="audio-dialog">
+    <button id="close-audio" class="close-dialog" type="button" aria-label="Cerrar configuración de audio">×</button>
+    <span class="dialog-note" aria-hidden="true">♫</span>
+    <h2>La melodía del jardín</h2>
+    <p>Añade un fragmento instrumental de Nasa Histoires para escucharlo al inicio.</p>
+    <label class="file-label" for="audio-file">Elegir audio (MP3, WAV, M4A)</label>
+    <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a">
+    <p id="audio-status" class="audio-status" role="status">Fragmento de Girasol · Nasa Histoires</p>
+    <button id="stop-audio" type="button" class="text-button" hidden>Quitar audio</button>
+  </dialog>
+  <audio id="intro-audio" preload="auto" src="intro.mp3"></audio>
+  <script src="phaser.min.js"></script>
+  <script src="bouquet.js"></script><script src="main.js"></script>
+  <script src="garden.js"></script><script src="sketch.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
